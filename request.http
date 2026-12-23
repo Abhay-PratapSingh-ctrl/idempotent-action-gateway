@@ -2,3 +2,32 @@
 GET http://localhost:8080/accounts
 
 ###
+###
+GET http://localhost:8081/accounts
+###
+
+### valid
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"owner":"Sachin" , "currency":"INR"}
+###
+
+### no owner
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"currency": "INR"}
+###
+
+### no currency
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"owner": "Sachin"}
+
+### wrong currency
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{"owner": "Sachin", "currency": "inr"}

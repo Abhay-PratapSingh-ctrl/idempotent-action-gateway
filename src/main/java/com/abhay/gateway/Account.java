@@ -1,7 +1,7 @@
 package com.abhay.gateway;
 import jakarta.persistence.*;
-
-import java.util.Date;
+import org.hibernate.annotations.CreationTimestamp;
+import java.time.Instant;
 
 @Entity //this tells it maps to the table
 @Table(name= "accounts") // it names the table else jpa will guess the name form the name of the class
@@ -12,9 +12,10 @@ public class Account {
     private long id;
     private String owner;
     private String currency;
-    private Date createdAt;
+    @CreationTimestamp
+    private Instant createdAt;
 
-    public long getId() {
+    public Long getId() {
         return id;
     }
 
@@ -26,10 +27,16 @@ public class Account {
         return currency;
     }
 
-    public Date getCreatedAt() {
+    public Instant getCreatedAt() {
         return createdAt;
     }
 
     public Account() {
     }
+    public Account(String owner, String currency) {
+        this.owner=owner;
+        this.currency=currency;
+    }
 }
+
+//With validate, Hibernate compared your Account class to the real accounts table. With the field renamed to ownerName, it looks for a column owner_name, which doesn't exist.
