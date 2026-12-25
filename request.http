@@ -1,33 +1,41 @@
 ### GET request to example server
 GET http://localhost:8080/accounts
 
-###
-###
+### GET request on port 8081
 GET http://localhost:8081/accounts
+
+### Valid POST
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "owner": "Pravar",
+  "currency": "INR"
+}
+
+### Invalid POST - no owner
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "currency": "INR"
+}
+
+### Invalid POST - no currency
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "owner": "Sachin"
+}
+
+### Invalid POST - wrong currency (lowercase)
+POST http://localhost:8080/accounts
+Content-Type: application/json
+
+{
+  "owner": "Pravar",
+  "currency": "inr"
+}
 ###
-
-### valid
-POST http://localhost:8080/accounts
-Content-Type: application/json
-
-{"owner":"Sachin" , "currency":"INR"}
-###
-
-### no owner
-POST http://localhost:8080/accounts
-Content-Type: application/json
-
-{"currency": "INR"}
-###
-
-### no currency
-POST http://localhost:8080/accounts
-Content-Type: application/json
-
-{"owner": "Sachin"}
-
-### wrong currency
-POST http://localhost:8080/accounts
-Content-Type: application/json
-
-{"owner": "Sachin", "currency": "inr"}
+GET http://localhost:8080/accounts/1
