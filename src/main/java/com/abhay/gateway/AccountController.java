@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
+
 @RestController
 public class AccountController {
 
@@ -32,4 +34,8 @@ public class AccountController {
         return accountService.getAccount(id);
     }
 
+    @GetMapping("/accounts/{id}/balance")
+    public BalanceResponse getBalance(@PathVariable Long id) {
+    return accountService.getBalance(id);
+    }
 }

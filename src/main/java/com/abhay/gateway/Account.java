@@ -37,6 +37,7 @@ public class Account {
         this.owner=owner;
         this.currency=currency;
     }
+
 }
 
 //With validate, Hibernate compared your Account class to the real accounts table. With the field renamed to ownerName, it looks for a column owner_name, which doesn't exist.

@@ -7,9 +7,11 @@ import java.util.List;
 @Service
 public class AccountService {
 private final AccountRepository accountRepository;
+    private final LedgerEntryRepository ledgerEntryRepository;
 
-    public AccountService(AccountRepository accountRepository) {
+    public AccountService(AccountRepository accountRepository, LedgerEntryRepository ledgerEntryRepository) {
         this.accountRepository = accountRepository;
+        this.ledgerEntryRepository=ledgerEntryRepository;
     }
 
     public List<Account> getAccounts() {
@@ -24,5 +26,9 @@ private final AccountRepository accountRepository;
     Account account=new Account(owner,currency);
     return accountRepository.save(account);
     }
-
+    public BalanceResponse getBalance(Long accountId) {
+        Account account = getAccount(accountId);                        // throws AccountNotFoundException if missing
+        long balance = ledgerEntryRepository.getAccountBalance(accountId);
+        return new BalanceResponse(account.getId(), account.getCurrency(), balance);
+    }
 }
